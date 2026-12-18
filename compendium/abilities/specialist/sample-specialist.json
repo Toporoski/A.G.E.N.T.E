@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Perito (Modelo)",
+    "category": "specialist",
+    "prerequisites": "Especialista NEX 5%",
+    "peCost": 2,
+    "action": "Livre",
+    "description": "Escolha duas perícias treinadas. Ao fazer um teste com uma delas, pode gastar 2 PE para somar +1d6 ao resultado."
+  }
+]

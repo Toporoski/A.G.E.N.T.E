@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Eco do Medo (Modelo)",
+    "element": "Medo",
+    "vd": 60,
+    "hp": 100,
+    "defense": 20,
+    "movement": "12m",
+    "attributes": {
+      "AGI": 2,
+      "FOR": 2,
+      "INT": 2,
+      "PRE": 4,
+      "VIG": 2
+    },
+    "dr": {},
+    "vulnerabilities": [],
+    "immunities": [
+      "Medo"
+    ],
+    "attacks": [],
+    "abilities": [
+      {
+        "name": "Enigma de Medo",
+        "description": "Imune a dano convencional até que o enigma da entidade seja solucionado."
+      }
+    ]
+  }
+]

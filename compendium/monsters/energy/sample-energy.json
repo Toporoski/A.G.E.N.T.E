@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Anárquico (Modelo)",
+    "element": "Energia",
+    "vd": 20,
+    "hp": 42,
+    "defense": 16,
+    "movement": "9m",
+    "attributes": {
+      "AGI": 3,
+      "FOR": 1,
+      "INT": 1,
+      "PRE": 1,
+      "VIG": 2
+    },
+    "dr": {
+      "Energia": 10
+    },
+    "vulnerabilities": [
+      "Conhecimento"
+    ],
+    "immunities": [],
+    "attacks": [
+      {
+        "name": "Descarga Caótica",
+        "test": "2d20+5",
+        "damage": "2d6",
+        "damageType": "Energia"
+      }
+    ],
+    "abilities": []
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Zumbi de Sangue (Modelo)",
+    "element": "Sangue",
+    "vd": 20,
+    "hp": 45,
+    "defense": 17,
+    "movement": "9m",
+    "attributes": {
+      "AGI": 2,
+      "FOR": 2,
+      "INT": 0,
+      "PRE": 1,
+      "VIG": 2
+    },
+    "dr": {
+      "Corte": 5,
+      "Impacto": 5,
+      "Perfuração": 5,
+      "Sangue": 10
+    },
+    "vulnerabilities": [
+      "Morte"
+    ],
+    "immunities": [],
+    "disturbingPresence": {
+      "dc": 15,
+      "damage": "2d6",
+      "immuneNex": 25
+    },
+    "attacks": [
+      {
+        "name": "Garras",
+        "test": "2d20+5",
+        "damage": "1d6+5",
+        "damageType": "Corte"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Instinto Bestial",
+        "description": "Detecta seres vivos mesmo em escuridão absoluta através da pulsação."
+      }
+    ]
+  }
+]

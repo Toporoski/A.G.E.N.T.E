@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Lanterna Tática",
+    "type": "equipment",
+    "category": 0,
+    "slots": 1,
+    "description": "Ilumina um cone de 9 metros em ambientes sem visibilidade."
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "Prontidão Tática",
+    "category": "general",
+    "description": "Concede +2 em Iniciativa e Percepção durante cenas de emboscada.",
+    "modifiers": {
+      "initiative": 2,
+      "perception": 2
+    }
+  }
+]

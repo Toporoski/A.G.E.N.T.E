@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Camuflar Ocultismo (Modelo)",
+    "category": "occultist",
+    "prerequisites": "Ocultista",
+    "peCost": 2,
+    "action": "Livre",
+    "description": "Permite conjurar um ritual disfarçando componentes gestuais e verbais com teste de Crime ou Enganação."
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Lâmina Sanguinária (Modelo)",
+    "type": "curse",
+    "element": "Sangue",
+    "category": 2,
+    "slots": 0,
+    "description": "Maldição de Sangue: acertos críticos aplicam a condição Sangrando cumulativamente."
+  }
+]

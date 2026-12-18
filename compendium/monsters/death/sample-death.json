@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Esqueleto de Lodo (Modelo)",
+    "element": "Morte",
+    "vd": 20,
+    "hp": 40,
+    "defense": 16,
+    "movement": "9m",
+    "attributes": {
+      "AGI": 2,
+      "FOR": 2,
+      "INT": 0,
+      "PRE": 1,
+      "VIG": 2
+    },
+    "dr": {
+      "Balístico": 5,
+      "Perfuração": 5,
+      "Morte": 10
+    },
+    "vulnerabilities": [
+      "Energia",
+      "Fogo"
+    ],
+    "immunities": [],
+    "attacks": [
+      {
+        "name": "Garras de Lodo",
+        "test": "2d20+5",
+        "damage": "2d6+2",
+        "damageType": "Morte"
+      }
+    ],
+    "abilities": []
+  }
+]

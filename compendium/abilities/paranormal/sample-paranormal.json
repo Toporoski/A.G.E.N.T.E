@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Sangue de Ferro (Modelo)",
+    "category": "paranormal",
+    "element": "Sangue",
+    "prerequisites": "Transcender",
+    "description": "Recebe +2 PV por nível ou patamar de NEX. Com afinidade, recebe +5 em Fortitude e imunidade a venenos e doenças."
+  }
+]

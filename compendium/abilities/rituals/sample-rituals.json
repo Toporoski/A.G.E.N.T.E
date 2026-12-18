@@ -1,0 +1,21 @@
+[
+  {
+    "name": "Decadência (Modelo)",
+    "element": "Morte",
+    "circle": 1,
+    "execution": "Padrão",
+    "range": "Toque",
+    "target": "1 ser",
+    "duration": "Instantânea",
+    "resistance": "Fortitude reduz à metade",
+    "normalEffect": "Espirais de lodo aceleram o envelhecimento do alvo, causando 2d8+2 de dano de Morte.",
+    "disciple": {
+      "extraCost": 2,
+      "description": "Muda a resistência para nenhuma e permite desferir um ataque corpo a corpo canalizando 3d8+3 de dano de Morte."
+    },
+    "trueForm": {
+      "extraCost": 5,
+      "description": "Requer 3º Círculo. Afeta todos os seres adjacentes e causa 8d8+8 de dano de Morte."
+    }
+  }
+]

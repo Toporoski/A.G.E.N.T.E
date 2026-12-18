@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Ataque Especial (Modelo)",
+    "category": "combatant",
+    "prerequisites": "Combatente NEX 5%",
+    "peCost": 2,
+    "action": "Livre",
+    "description": "Ao realizar um ataque, gaste 2 PE para receber +5 no teste de ataque ou na rolagem de dano.",
+    "modifiers": {
+      "attack": 5
+    }
+  }
+]

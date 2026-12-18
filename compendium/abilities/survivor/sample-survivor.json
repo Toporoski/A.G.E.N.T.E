@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Empenho (Sobrevivente)",
+    "category": "survivor",
+    "prerequisites": "Sobrevivente Estágio 1",
+    "peCost": 1,
+    "action": "Livre",
+    "description": "Gaste 1 PD ou PE em um teste de perícia para receber +2 no resultado final."
+  }
+]

@@ -1,0 +1,174 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function userEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    function accessPath() {
+      return /databases/$(database)/documents/access_control/$(userEmail());
+    }
+
+    function hasAccessDoc() {
+      return exists(accessPath()) && get(accessPath()).data.active == true;
+    }
+
+    function userRole() {
+      return hasAccessDoc() ? get(accessPath()).data.role : null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        userEmail() == 'your.admin.email@gmail.com'
+        || userRole() == 'admin'
+      );
+    }
+
+    function isMaster() {
+      return isAdmin() || (isSignedIn() && userRole() == 'master');
+    }
+
+    function isAuthorized() {
+      return isAdmin() || (isSignedIn() && userRole() in ['master', 'player']);
+    }
+
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+
+    match /access_control/{email} {
+      allow read: if isSignedIn() && userEmail() == email.lower();
+      allow write: if false;
+    }
+
+    match /system_settings/{docId} {
+      allow read: if isAuthorized();
+      allow write: if false;
+    }
+
+    match /agents/{agentId} {
+      allow read: if isMaster()
+        || (isAuthorized() && resource.data.ownerEmail == userEmail());
+
+      allow create: if isMaster()
+        || (
+          isAuthorized()
+          && request.resource.data.ownerEmail == userEmail()
+          && request.resource.data.name is string
+          && request.resource.data.name.size() <= 120
+        );
+
+      allow update: if isMaster()
+        || (
+          isAuthorized()
+          && resource.data.ownerEmail == userEmail()
+          && request.resource.data.ownerEmail == userEmail()
+        );
+
+      allow delete: if isMaster()
+        || (isAuthorized() && resource.data.ownerEmail == userEmail());
+
+      match /gm_notes/{noteId} {
+        allow read, write: if isMaster();
+      }
+    }
+
+    match /campaign/{campaignId} {
+      allow read: if isAuthorized() && campaignId == 'active';
+      allow write: if isMaster() && campaignId == 'active';
+
+      match /scenes/{sceneId} {
+        allow read: if isMaster()
+          || (isAuthorized() && resource.data.hidden != true);
+        allow write: if isMaster();
+      }
+
+      match /threats/{threatId} {
+        allow read: if isMaster()
+          || (isAuthorized() && resource.data.visibleToPlayers == true);
+        allow write: if isMaster();
+      }
+
+      match /party_summary/{agentId} {
+        allow read: if isAuthorized();
+        allow write: if isMaster()
+          || (isAuthorized() && request.resource.data.ownerEmail == userEmail());
+      }
+
+      match /board_items/{itemId} {
+        allow read: if isMaster()
+          || (isAuthorized() && resource.data.hidden != true);
+        allow create, update: if isMaster()
+          || (
+            isAuthorized()
+            && get(/databases/$(database)/documents/campaign/active).data.boardLocked != true
+          );
+        allow delete: if isMaster();
+      }
+
+      match /board_links/{linkId} {
+        allow read: if isAuthorized();
+        allow create, update: if isMaster()
+          || (
+            isAuthorized()
+            && get(/databases/$(database)/documents/campaign/active).data.boardLocked != true
+          );
+        allow delete: if isMaster();
+      }
+
+      match /handouts/{handoutId} {
+        allow read: if isMaster()
+          || (
+            isAuthorized()
+            && (
+              resource.data.visibility == 'all'
+              || userEmail() in resource.data.allowedEmails
+            )
+          );
+        allow write: if isMaster();
+      }
+
+      match /messages/{msgId} {
+        allow read: if isMaster()
+          || (
+            isAuthorized()
+            && (
+              resource.data.isWhisper != true
+              || userEmail() in resource.data.participants
+            )
+          );
+
+        allow create: if isAuthorized()
+          && request.resource.data.authorEmail == userEmail()
+          && (
+            request.resource.data.isWhisper != true
+            || userEmail() in request.resource.data.participants
+          );
+
+        allow update, delete: if isMaster();
+      }
+
+      match /interlude/{sessionId} {
+        allow read: if isAuthorized();
+        allow create, delete: if isMaster();
+        allow update: if isAuthorized();
+      }
+    }
+
+    match /homebrew_packs/{packId} {
+      allow read: if isAuthorized();
+      allow create, update: if (isMaster() || (isAuthorized() && request.resource.data.ownerEmail == userEmail()))
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() <= 450000;
+      allow delete: if isMaster()
+        || (isAuthorized() && resource.data.ownerEmail == userEmail());
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "name": "Abalado",
+    "type": "Medo",
+    "description": "Sofre -1d20 em testes. Caso fique Abalado novamente, torna-se Apavorado.",
+    "modifiers": {
+      "skillDice": -1
+    }
+  },
+  {
+    "name": "Apavorado",
+    "type": "Medo",
+    "description": "Sofre -2d20 em testes e deve fugir da fonte do medo da maneira mais eficiente possível.",
+    "modifiers": {
+      "skillDice": -2
+    }
+  },
+  {
+    "name": "Vulnerável",
+    "type": "Geral",
+    "description": "Sofre -2 na Defesa.",
+    "modifiers": {
+      "defense": -2
+    }
+  },
+  {
+    "name": "Sangrando",
+    "type": "Física",
+    "description": "No início de cada turno, realiza teste de Vigor DT 20. Em falha, perde 1d6 PV e continua sangrando.",
+    "ongoingDamage": "1d6"
+  },
+  {
+    "name": "Escuridão",
+    "type": "Ambiente",
+    "description": "Alvos sem fonte de iluminação sofrem camuflagem total e penalidades severas em Percepção."
+  }
+]

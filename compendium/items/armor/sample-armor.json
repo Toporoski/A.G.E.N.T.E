@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Proteção Leve (Modelo)",
+    "type": "armor",
+    "category": 1,
+    "slots": 2,
+    "description": "Colete tático reforçado discreto sob vestimentas civis.",
+    "armor": {
+      "defense": 5,
+      "dr": {
+        "Balístico": 2
+      }
+    }
+  }
+]

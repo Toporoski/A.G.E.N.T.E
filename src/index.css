@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background-color: #050608;
+    color: #f4f4f5;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0c10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+.bg-tactical-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.24) 3px,
+    rgba(0, 0, 0, 0.24) 4px
+  );
+  pointer-events: none;
+}
+
+.terminal-title-glitch {
+  position: relative;
+  text-shadow:
+    0 0 22px rgba(185, 28, 28, 0.35),
+    -1px 0 rgba(220, 38, 38, 0.4),
+    1px 0 rgba(161, 161, 170, 0.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-title-glitch::before,
+  .terminal-title-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .terminal-title-glitch::before {
+    color: #dc2626;
+    animation: glitch-shift-a 7s infinite steps(2, end);
+  }
+
+  .terminal-title-glitch::after {
+    color: #94a3b8;
+    animation: glitch-shift-b 7s infinite steps(2, end);
+  }
+
+  @keyframes glitch-shift-a {
+    0%, 93%, 100% { opacity: 0; transform: translate(0, 0); }
+    94% { opacity: 0.45; transform: translate(-2px, 0); clip-path: inset(18% 0 58% 0); }
+    96% { opacity: 0.3; transform: translate(2px, -1px); clip-path: inset(58% 0 14% 0); }
+    97% { opacity: 0; }
+  }
+
+  @keyframes glitch-shift-b {
+    0%, 94%, 100% { opacity: 0; transform: translate(0, 0); }
+    95% { opacity: 0.4; transform: translate(2px, 0); clip-path: inset(32% 0 42% 0); }
+    97% { opacity: 0.25; transform: translate(-1px, 1px); clip-path: inset(72% 0 6% 0); }
+    98% { opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "name": "Existido (Modelo)",
+    "element": "Conhecimento",
+    "vd": 20,
+    "hp": 36,
+    "defense": 15,
+    "movement": "9m",
+    "attributes": {
+      "AGI": 1,
+      "FOR": 1,
+      "INT": 4,
+      "PRE": 3,
+      "VIG": 1
+    },
+    "dr": {
+      "Conhecimento": 10
+    },
+    "vulnerabilities": [
+      "Sangue"
+    ],
+    "immunities": [],
+    "attacks": [
+      {
+        "name": "Toque Sussurrante",
+        "test": "2d20+5",
+        "damage": "1d6+3",
+        "damageType": "Conhecimento"
+      }
+    ],
+    "abilities": []
+  }
+]
