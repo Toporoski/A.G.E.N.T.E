@@ -76,7 +76,7 @@ export async function initFirebaseClient(
     }
   }
 
-  const appName = `agente_${Date.now()}`;
+  const appName = `agente_${valid.projectId}`;
   const app = initializeApp(valid, appName);
 
   if (valid.recaptchaSiteKey) {
@@ -112,8 +112,12 @@ export async function initFirebaseClient(
   return { auth, db };
 }
 
-export async function loginWithGoogle(): Promise<User> {
+export async function loginWithGoogle(keepSignedIn = true): Promise<User> {
   const { auth } = getFirebaseHandles();
+  await setPersistence(
+    auth,
+    keepSignedIn ? browserLocalPersistence : browserSessionPersistence
+  );
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   const result = await signInWithPopup(auth, provider);
