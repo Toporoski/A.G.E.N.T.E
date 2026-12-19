@@ -6,6 +6,7 @@ import {
   clearSavedFirebaseConfig,
   initFirebaseClient,
   loginWithGoogle,
+  logoutGoogle,
   saveFirebaseConfig,
 } from '../firebase/client';
 import { decryptServerConfig } from '../security/crypto';
@@ -31,17 +32,20 @@ const BOOT_SEQUENCE_LINES = [
 interface BootScreenProps {
   onAuthenticated: (user: User) => Promise<void>;
   hasPendingSession: boolean;
+  authChecking: boolean;
 }
 
 export function BootScreen({
   onAuthenticated,
   hasPendingSession,
+  authChecking,
 }: BootScreenProps) {
   const [visibleLines, setVisibleLines] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [pendingEncrypted, setPendingEncrypted] =
     useState<EncryptedServerFile | null>(null);
   const [decryptPassword, setDecryptPassword] = useState('');
+  const [keepSignedIn, setKeepSignedIn] = useState(true);
   const [busy, setBusy] = useState(false);
   const [entering, setEntering] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -138,12 +142,20 @@ export function BootScreen({
   }
 
   function handleDisconnectServer() {
+    void logoutGoogle();
     clearSavedFirebaseConfig();
     serverReadySignal.value = false;
     serverProjectIdSignal.value = '';
     authUserSignal.value = null;
     setPendingEncrypted(null);
     pushToast('Enlace local revogado deste terminal.', 'warning');
+  }
+
+  async function handleSwitchAccount() {
+    setErrorMsg(null);
+    await logoutGoogle();
+    authUserSignal.value = null;
+    pushToast('Sessão local encerrada. Selecione outra credencial.', 'info');
   }
 
   async function handleStartSession() {
@@ -157,7 +169,7 @@ export function BootScreen({
       const signedUser =
         hasPendingSession && authUserSignal.value
           ? authUserSignal.value
-          : await loginWithGoogle();
+          : await loginWithGoogle(keepSignedIn);
 
       authUserSignal.value = signedUser;
 
@@ -362,17 +374,52 @@ export function BootScreen({
                 </button>
               </div>
 
+              {hasPendingSession && authUserSignal.value?.email ? (
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-zinc-800 bg-obsidian-950/80 px-4 py-2.5 font-mono text-[11px]">
+                  <span className="truncate text-zinc-300">
+                    Credencial ativa:{' '}
+                    <strong className="text-zinc-100">{authUserSignal.value.email}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    disabled={busy || authChecking}
+                    onClick={() => void handleSwitchAccount()}
+                    className="shrink-0 text-[10px] uppercase tracking-wider text-zinc-400 underline decoration-zinc-700 hover:text-zinc-200 disabled:opacity-50"
+                  >
+                    Trocar conta
+                  </button>
+                </div>
+              ) : (
+                !authChecking && (
+                  <label className="flex cursor-pointer select-none items-center gap-2.5 font-mono text-[11px] text-zinc-400">
+                    <input
+                      type="checkbox"
+                      checked={keepSignedIn}
+                      onChange={(e) =>
+                        setKeepSignedIn((e.target as HTMLInputElement).checked)
+                      }
+                      className="h-3.5 w-3.5 rounded border-zinc-700 bg-obsidian-950 accent-red-700"
+                    />
+                    <span>Manter credencial salva neste terminal</span>
+                  </label>
+                )
+              )}
+
               <button
                 type="button"
-                disabled={busy}
+                disabled={busy || authChecking}
                 onClick={() => void handleStartSession()}
                 className="w-full rounded-lg border border-red-600/70 bg-gradient-to-r from-red-800 via-red-700 to-red-800 px-6 py-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-white shadow-lg shadow-red-950/70 transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
               >
                 <span className="flex items-center justify-center gap-2.5">
                   <TerminalIcon className="h-4 w-4" />
-                  {busy
-                    ? 'Verificando credencial nominal...'
-                    : 'Iniciar Sessão no A.G.E.N.T.E'}
+                  {authChecking
+                    ? 'Verificando sessão...'
+                    : busy
+                      ? 'Verificando credencial nominal...'
+                      : hasPendingSession
+                        ? 'Continuar Sessão no A.G.E.N.T.E'
+                        : 'Iniciar Sessão no A.G.E.N.T.E'}
                 </span>
               </button>
 
