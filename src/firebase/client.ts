@@ -1,10 +1,13 @@
 import { initializeApp, getApps, deleteApp, type FirebaseApp } from 'firebase/app';
 import {
+  browserLocalPersistence
+  browserSessionPersistence
   getAuth,
   GoogleAuthProvider,
+  onAuthStateChanged,
+  setPersistence,
   signInWithPopup,
   signOut,
-  onAuthStateChanged,
   type Auth,
   type User,
 } from 'firebase/auth';
