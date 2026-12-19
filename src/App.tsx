@@ -35,6 +35,9 @@ import { ToastContainer } from './components/ToastContainer';
 
 export function App() {
   const [hasPendingSession, setHasPendingSession] = useState(false);
+  const [authChecking, setAuthChecking] = useState(() =>
+    Boolean(getSavedFirebaseConfig())
+  );
   const campaignUnsubRef = useRef<(() => void) | null>(null);
   const serverReady = serverReadySignal.value;
 
@@ -64,8 +67,12 @@ export function App() {
 
   useEffect(() => {
     const saved = getSavedFirebaseConfig();
-    if (!saved) return;
+    if (!saved) {
+      setAuthChecking(false);
+      return;
+    }
 
+    setAuthChecking(true);
     void initFirebaseClient(saved)
       .then(() => {
         serverReadySignal.value = true;
@@ -73,17 +80,23 @@ export function App() {
       })
       .catch(() => {
         serverReadySignal.value = false;
+        setAuthChecking(false);
       });
   }, []);
 
   useEffect(() => {
     if (!serverReady) {
       setHasPendingSession(false);
+      if (!getSavedFirebaseConfig()) {
+        setAuthChecking(false);
+      }
       return;
     }
+    setAuthChecking(true);
     const unsub = watchAuth((user) => {
       authUserSignal.value = user;
       setHasPendingSession(Boolean(user));
+      setAuthChecking(false);
     });
     return () => unsub();
   }, [serverReady]);
@@ -141,6 +154,7 @@ export function App() {
       {screen === 'boot' && (
         <BootScreen
           hasPendingSession={hasPendingSession}
+          authChecking={authChecking}
           onAuthenticated={finalizeSessionEntry}
         />
       )}
